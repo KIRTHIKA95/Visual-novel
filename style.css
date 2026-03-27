@@ -1,0 +1,77 @@
+
+ :root {
+      --color-bg1: #5d02bd;
+      --color-bg2: #4f0088;
+      --color-bg3: #3e007f;
+      --color-bg4: #190044;
+      --color-bg5: #110021;
+      --color-fg: #f0e6ff;
+      --color-glow: #c290ff;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body, html { height: 100%; font-family: 'Cinzel', serif; color: var(--color-fg); scroll-behavior: smooth; overflow-x: hidden; }
+
+    body { background: var(--color-bg1); animation: changeBackground 10s infinite alternate; transition: background 2s ease; }
+
+    @keyframes changeBackground {
+      10% { background: var(--color-bg1); }
+      35% { background: var(--color-bg2); }
+      60% { background: var(--color-bg3); }
+      75% { background: var(--color-bg4); }
+      100% { background: var(--color-bg5); }
+    }
+
+    section { position: relative; min-height: 100vh; display: flex; justify-content: center; align-items: center; flex-direction: column; text-align: center; padding: 8rem 2rem 4rem; opacity: 0; transform: translateY(20px); animation: fadeInUp 1s ease forwards; }
+    section:nth-of-type(1) { animation-delay: 0.1s; }
+    section:nth-of-type(2) { animation-delay: 0.6s; }
+    section:nth-of-type(3) { animation-delay: 0.10s; }
+    section:nth-of-type(4) { animation-delay: 1.5s; }
+    section:nth-of-type(5) { animation-delay: 2s; }
+
+    @keyframes fadeInUp {
+      to { opacity: 10; transform: translateY(0); }
+    }
+
+    nav { position: fixed; top: 0; left: 50%; transform: translateX(-50%); background: rgba(30, 0, 62, 0.8); backdrop-filter: blur(8px); z-index: 9; display: flex; justify-content: center; padding: 1rem; box-shadow: 0 0 10px var(--color-glow); }
+    nav ul { list-style: none; display: flex; gap: 2rem; }
+    nav a { color: var(--color-fg); text-decoration: none; font-weight: bold; position: relative; padding: 0.3rem; }
+    nav a::after { content: ''; position: absolute; bottom: -5px; left: 50%; transform: translateX(-50%); width: 0; height: 2px; background: var(--color-glow); transition: width 0.3s ease; }
+    nav a:hover::after { width: 100%; }
+
+    aside.sidebar {
+      position: fixed; top: 50%; left: 1rem; transform: translateY(-50%);
+      display: flex; flex-direction: column; gap: 1rem; z-index: 10;
+    }
+    aside.sidebar a {
+      display: block; text-decoration: none; color: var(--color-fg); font-size: 1.2rem; position: relative;
+      padding: 0.3rem; transition: transform 0.3s ease;
+    }
+    aside.sidebar a:hover { transform: translateX(5px) scale(1.1); }
+
+    aside.cta {
+      position: fixed; top: 50%; right: 1rem; transform: translateY(-50%);
+      background: rgba(30, 0, 62, 0.8); backdrop-filter: blur(8px);
+      padding: 1rem; border-radius: 8px; box-shadow: 0 0 10px var(--color-glow); z-index: 10;
+    }
+    aside.cta a {
+      text-decoration: none; color: var(--color-fg); font-weight: bold;
+      padding: 0.5rem 1rem; border: 2px solid var(--color-glow);
+      border-radius: 20px; display: inline-block;
+      transition: background 0.3s ease, color 0.3s ease;
+    }
+    aside.cta a:hover { background: var(--color-glow); color: var(--color-bg1); }
+
+    h1, h2 { text-shadow: 0 0 15px var(--color-glow); font-family: 'Great Vibes', cursive; animation: floatText 6s ease-in-out infinite; }
+    @keyframes floatText {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+    h1 { font-size: 3rem; margin-bottom: 1rem; }
+    h2 { font-size: 2rem; margin-top: 2rem; }
+    p { font-size: 1.2rem; max-width: 600px; margin: 1rem auto; line-height: 1.6; animation: floatText 8s ease-in-out infinite; }
+    .btn { margin-top: 2rem; background: none; border: 2px solid var(--color-glow); padding: 0.75rem 2rem; color: var(--color-fg); font-weight: bold; border-radius: 30px; cursor: pointer; transition: 0.3s ease; box-shadow: 0 0 10px var(--color-glow); }
+    .btn:hover { background: var(--color-glow); color: var(--color-bg1); }
+
+    footer { text-align: center; padding: 2rem; font-size: 0.9rem; background: rgba(0, 0, 0, 0.3); }
+
